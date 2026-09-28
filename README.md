@@ -84,6 +84,36 @@ Sur Vercel le système de fichiers est en lecture seule : l'archive `.leads.json
 Champ leurre caché (`website`) dans le formulaire : s'il est rempli, la route répond `ok` sans
 envoyer d'email, pour ne pas indiquer au robot ce qui l'a démasqué.
 
+## Tableau des leads
+
+Outil interne servi sur `leads.transakautometz.com` : un middleware réécrit ce sous-domaine vers
+`/board`, le site public et le tableau vivent donc dans le même déploiement. Les pages `/board*`
+n'ont ni en-tête, ni pied de page, ni balise publicitaire.
+
+- **Connexion** : Supabase Auth, email + mot de passe. Un compte doit exister dans
+  Authentication → Users **et** être déclaré dans la table `members`, sinon les règles RLS ne
+  laissent rien voir.
+- **Kanban** : quatre colonnes — À traiter, Ne répond pas, Non RDV, Oui RDV. Le statut et le
+  commercial en charge se changent depuis la fiche, en mise à jour optimiste.
+- **Temps réel** : une demande envoyée depuis le site apparaît sans rafraîchir
+  (`postgres_changes` sur la table `leads`).
+- **Fiche détaillée** : elle réutilise `leadRows()`, le récapitulatif des emails — une demande
+  s'affiche à l'identique dans la boîte mail et dans le tableau.
+
+### Mise en route
+
+1. Créer un projet Supabase, puis exécuter [`supabase/schema.sql`](supabase/schema.sql) dans le
+   SQL Editor (table `leads`, table `members`, RLS, diffusion temps réel).
+2. Renseigner `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` et
+   `SUPABASE_SERVICE_ROLE_KEY` en local et dans Vercel.
+3. Créer les comptes dans Authentication → Users, puis les insérer dans `members` (l'`id` est
+   celui du compte).
+4. Ajouter le domaine `leads.transakautometz.com` au projet Vercel, et chez OVH un `CNAME`
+   `leads` vers `cname.vercel-dns.com.`
+
+La route `/api/lead` écrit en base avec la clé de service, en parallèle de l'envoi des emails :
+si Supabase est indisponible, la demande part quand même par email.
+
 ## En production
 
 | | |
