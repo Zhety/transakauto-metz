@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
+import { boardHref } from '@/lib/board-path'
 import { INTENT_LABELS, leadRows } from '@/lib/lead'
 import {
   LEAD_STATUSES,
@@ -26,10 +27,13 @@ export function LeadsBoard({
   initialLeads,
   members,
   current,
+  base,
 }: {
   initialLeads: LeadRow[]
   members: Member[]
   current: { email: string; member: Member }
+  /** '' sur leads.transakautometz.com, '/board' sur le domaine principal. */
+  base: string
 }) {
   const router = useRouter()
   const [leads, setLeads] = useState(initialLeads)
@@ -74,7 +78,7 @@ export function LeadsBoard({
 
   async function signOut() {
     await supabase.auth.signOut()
-    router.replace('/board/login')
+    router.replace(boardHref(base, 'login'))
     router.refresh()
   }
 
@@ -101,7 +105,7 @@ export function LeadsBoard({
           <span className="hidden text-sm text-muted sm:block">{memberName(current.member)}</span>
           {isAdmin && (
             <Link
-              href="/board/users"
+              href={boardHref(base, 'users')}
               className="rounded-full border border-line px-4 py-1.5 text-sm text-graphite transition-colors hover:border-ink hover:text-ink"
             >
               Utilisateurs

@@ -2,14 +2,17 @@ import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { LeadsBoard } from '@/components/board/leads-board'
 import { getCurrentMember } from '@/lib/board-auth'
+import { boardHref } from '@/lib/board-path'
+import { currentBoardBase } from '@/lib/board-path-server'
 import type { LeadRow, Member } from '@/lib/leads-board'
 import { createServerSupabase } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
 
 export default async function BoardPage() {
+  const base = await currentBoardBase()
   const current = await getCurrentMember()
-  if (!current) redirect('/board/login')
+  if (!current) redirect(boardHref(base, 'login'))
 
   // Lectures soumises à RLS : l'utilisateur ne voit que ce que les règles lui
   // accordent, la clé de service ne sert qu'à l'identifier.
@@ -24,6 +27,7 @@ export default async function BoardPage() {
       initialLeads={(leads ?? []) as LeadRow[]}
       members={(members ?? []) as Member[]}
       current={current}
+      base={base}
     />
   )
 }

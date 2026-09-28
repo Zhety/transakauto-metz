@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { boardHref } from '@/lib/board-path'
 import { MEMBER_ROLES, type Member, type MemberRole, memberName } from '@/lib/leads-board'
 
 const field =
@@ -12,7 +13,16 @@ type Draft = { firstName: string; lastName: string; email: string; password: str
 
 const EMPTY: Draft = { firstName: '', lastName: '', email: '', password: '', role: 'commercial' }
 
-export function UsersManager({ initialMembers, currentId }: { initialMembers: Member[]; currentId: string }) {
+export function UsersManager({
+  initialMembers,
+  currentId,
+  base,
+}: {
+  initialMembers: Member[]
+  currentId: string
+  /** '' sur leads.transakautometz.com, '/board' sur le domaine principal. */
+  base: string
+}) {
   const [members, setMembers] = useState(initialMembers)
   const [draft, setDraft] = useState<Draft>(EMPTY)
   const [errors, setErrors] = useState<string[]>([])
@@ -92,7 +102,7 @@ export function UsersManager({ initialMembers, currentId }: { initialMembers: Me
           <p className="mt-1 text-sm text-muted">Comptes autorisés à ouvrir le tableau des leads.</p>
         </div>
         <Link
-          href="/board"
+          href={boardHref(base, '')}
           className="rounded-full border border-line px-4 py-1.5 text-sm text-graphite transition-colors hover:border-ink hover:text-ink"
         >
           ← Retour au tableau
