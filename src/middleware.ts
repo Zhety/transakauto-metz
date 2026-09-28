@@ -17,7 +17,10 @@ export async function middleware(request: NextRequest) {
 
   let response = NextResponse.next({ request })
 
-  if (isLeadsHost && !request.nextUrl.pathname.startsWith('/board')) {
+  // Les routes API gardent leur chemin : le tableau appelle /api/board/* depuis
+  // le sous-domaine, une réécriture les enverrait vers /board/api/... (404).
+  const { pathname } = request.nextUrl
+  if (isLeadsHost && !pathname.startsWith('/board') && !pathname.startsWith('/api')) {
     const rewritten = request.nextUrl.clone()
     rewritten.pathname = `/board${request.nextUrl.pathname === '/' ? '' : request.nextUrl.pathname}`
     response = NextResponse.rewrite(rewritten)
