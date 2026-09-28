@@ -119,20 +119,22 @@ si Supabase est indisponible, la demande part quand même par email.
 | | |
 | --- | --- |
 | Site | https://transakautometz.com (www redirige vers le domaine nu) |
+| Tableau des leads | https://leads.transakautometz.com (CNAME `leads` vers `cname.vercel-dns.com.`) |
+| Base | Supabase `whnudvwqpmbqxpzldrbz` — tables `leads` et `members` |
 | Hébergement | Vercel, projet `agence_metz` (compte `transak-metz`) |
 | Domaine | OVH — champ A vers `76.76.21.21`, CNAME `www` vers `cname.vercel-dns.com.` |
 | Emails | SMTP OVH `ssl0.ovh.net:465`, expéditeur `contact@transakautometz.com` |
 | Google Ads | balise `AW-18417749191`, conversion « Demande envoyée » sur `/merci` |
 | Campagne | `Recherche — Vendeurs — Metz Nancy`, 10 €/jour, Maximiser les clics (CPC max 1 €) |
 
-Déploiement : `npx vercel --yes --prod`. Les variables d'environnement vivent dans
+Déploiement : `npx vercel --yes --prod`. Attention, Vercel bloque un déploiement dont l'auteur
+du dernier commit n'est pas membre de l'équipe : déployer alors depuis une copie du projet sans
+dossier `.git`, ou ajouter l'auteur à l'équipe. Les variables d'environnement vivent dans
 Vercel → Settings → Environment Variables, et en local dans `.env.local`.
 
 ### Reste à faire
 
 - Google Search Console : soumettre le sitemap pour accélérer l'indexation.
-- Suivi avancé des conversions : transmettre l'email du prospect (haché par gtag) depuis
-  `/merci` pour récupérer les conversions perdues par les navigateurs sans cookies.
 - Après 15 à 30 conversions : basculer la campagne sur « Maximiser les conversions ».
 
 ## Note de dev

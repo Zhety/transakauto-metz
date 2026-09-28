@@ -63,23 +63,36 @@ create index if not exists leads_status_created_at_idx on public.leads (status, 
 alter table public.leads enable row level security;
 alter table public.members enable row level security;
 
+-- `security definer` : la fonction lit `members` en contournant RLS. Sans cela,
+-- une politique sur `members` qui interroge `members` boucle à l'infini
+-- (Postgres 42P17).
+create or replace function public.is_member()
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$ select exists (select 1 from public.members where id = auth.uid()) $$;
+
+revoke execute on function public.is_member() from anon;
+
 -- Les demandes arrivent par la route serveur, qui utilise la clé de service et
 -- contourne donc RLS. Aucune écriture n'est ouverte au public.
 create policy "membres lisent les leads"
   on public.leads for select
   to authenticated
-  using (exists (select 1 from public.members m where m.id = auth.uid()));
+  using (public.is_member());
 
 create policy "membres modifient les leads"
   on public.leads for update
   to authenticated
-  using (exists (select 1 from public.members m where m.id = auth.uid()))
-  with check (exists (select 1 from public.members m where m.id = auth.uid()));
+  using (public.is_member())
+  with check (public.is_member());
 
 create policy "membres lisent les membres"
   on public.members for select
   to authenticated
-  using (exists (select 1 from public.members m where m.id = auth.uid()));
+  using (public.is_member());
 
 -- Diffusion temps réel : un nouveau lead apparaît sans rafraîchir la page.
 alter publication supabase_realtime add table public.leads;
