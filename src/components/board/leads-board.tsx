@@ -105,6 +105,14 @@ export function LeadsBoard({
           <span className="hidden text-sm text-muted sm:block">{memberName(current.member)}</span>
           {isAdmin && (
             <Link
+              href={boardHref(base, 'visiteurs')}
+              className="rounded-full border border-line px-4 py-1.5 text-sm text-graphite transition-colors hover:border-ink hover:text-ink"
+            >
+              Visiteurs
+            </Link>
+          )}
+          {isAdmin && (
+            <Link
               href={boardHref(base, 'users')}
               className="rounded-full border border-line px-4 py-1.5 text-sm text-graphite transition-colors hover:border-ink hover:text-ink"
             >
