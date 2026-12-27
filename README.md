@@ -146,10 +146,11 @@ si Supabase est indisponible, la demande part quand même par email.
 | Google Ads | balise `AW-18417749191`, conversion « Demande envoyée » sur `/merci` |
 | Campagne | `Recherche — Vendeurs — Metz Nancy`, 10 €/jour, Maximiser les clics (CPC max 1 €) |
 
-Déploiement : `npx vercel --yes --prod`. Attention, Vercel bloque un déploiement dont l'auteur
-du dernier commit n'est pas membre de l'équipe : déployer alors depuis une copie du projet sans
-dossier `.git`, ou ajouter l'auteur à l'équipe. Les variables d'environnement vivent dans
-Vercel → Settings → Environment Variables, et en local dans `.env.local`.
+Déploiement : depuis le 27 décembre 2026, le projet Vercel est relié à ce dépôt GitHub, un
+`git push` sur `main` met le site en ligne. Le dépôt est **public** pour cette raison : sur un
+dépôt privé, Vercel bloque les commits d'un auteur qui n'est pas membre de l'équipe. Il ne
+contient aucun secret et doit le rester : les variables d'environnement vivent dans
+Vercel → Settings → Environment Variables, et en local dans `.env.local` (ignoré par Git).
 
 ### Reste à faire
 
