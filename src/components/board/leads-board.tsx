@@ -180,7 +180,7 @@ export function LeadsBoard({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <p className="truncate text-sm font-semibold">
-                          {lead.make} {lead.model}
+                          {[lead.make, lead.model].filter(Boolean).join(' ') || 'Rendez-vous à l’agence'}
                         </p>
                         <span
                           className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${
@@ -192,7 +192,7 @@ export function LeadsBoard({
                       </div>
 
                       <p className="mt-1 text-xs text-muted">
-                        {lead.year} · {lead.mileage_km.toLocaleString('fr-FR')} km · {lead.postal_code}
+                        {[lead.year == null ? null : String(lead.year), lead.mileage_km == null ? null : `${lead.mileage_km.toLocaleString('fr-FR')} km`, lead.postal_code].filter(Boolean).join(' · ') || '—'}
                       </p>
                       <p className="mt-2 text-sm font-medium">
                         {lead.first_name} {lead.last_name}
@@ -250,7 +250,7 @@ export function LeadsBoard({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-lg font-semibold">
-                  {open.make} {open.model} {open.version ?? ''}
+                  {[open.make, open.model, open.version].filter(Boolean).join(' ') || 'Rendez-vous à l’agence'}
                 </h2>
                 <p className="text-sm text-muted">
                   {INTENT_LABELS[open.intent]} · {formatDate(open.created_at)}

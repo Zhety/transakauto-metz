@@ -32,6 +32,11 @@ export default function ConfidentialitePage() {
             téléphone, code postal, ville), les caractéristiques de votre véhicule (marque, modèle, année,
             kilométrage, énergie, boîte, état, immatriculation si vous la renseignez) et votre message éventuel.
           </p>
+          <p className="mt-2">
+            Via la prise de rendez-vous en ligne : votre identité (prénom, nom), vos coordonnées (email, téléphone), la
+            voiture à estimer, le jour et l&apos;heure du rendez-vous. Le rendez-vous est inscrit dans l&apos;agenda de
+            l&apos;agence.
+          </p>
         </div>
 
         <div>

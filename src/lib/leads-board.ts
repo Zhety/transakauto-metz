@@ -1,4 +1,4 @@
-import type { LeadInput, LeadIntent } from './lead'
+import type { LeadInput, LeadIntent, LeadLike } from './lead'
 
 export const LEAD_STATUSES = [
   { key: 'a_traiter', label: 'À traiter' },
@@ -38,16 +38,16 @@ export interface LeadRow {
   status: LeadStatus
   assigned_to: string | null
   intent: LeadIntent
-  make: string
-  model: string
+  make: string | null
+  model: string | null
   version: string | null
-  year: number
+  year: number | null
   first_registration: string | null
-  mileage_km: number
-  fuel: string
-  gearbox: string
+  mileage_km: number | null
+  fuel: string | null
+  gearbox: string | null
   plate: string | null
-  condition: string
+  condition: string | null
   technical_inspection: string | null
   service_history: boolean | null
   first_hand: boolean | null
@@ -59,7 +59,7 @@ export interface LeadRow {
   last_name: string
   email: string
   phone: string
-  postal_code: string
+  postal_code: string | null
   city: string | null
   message: string | null
   source: string | null
@@ -103,7 +103,7 @@ export function leadToRow(lead: LeadInput) {
  * Chemin inverse : le tableau réutilise `leadRows()`, le même récapitulatif que
  * les emails, pour qu'une demande s'affiche partout de façon identique.
  */
-export function rowToLead(row: LeadRow): LeadInput {
+export function rowToLead(row: LeadRow): LeadLike {
   return {
     intent: row.intent,
     make: row.make,
@@ -112,10 +112,10 @@ export function rowToLead(row: LeadRow): LeadInput {
     year: row.year,
     firstRegistration: row.first_registration ?? undefined,
     mileageKm: row.mileage_km,
-    fuel: row.fuel as LeadInput['fuel'],
-    gearbox: row.gearbox as LeadInput['gearbox'],
+    fuel: row.fuel,
+    gearbox: row.gearbox,
     plate: row.plate ?? undefined,
-    condition: row.condition as LeadInput['condition'],
+    condition: row.condition,
     technicalInspection: (row.technical_inspection ?? undefined) as LeadInput['technicalInspection'],
     serviceHistory: row.service_history ?? undefined,
     firstHand: row.first_hand ?? undefined,

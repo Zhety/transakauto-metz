@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { RdvBooking } from '@/components/rdv-booking'
 import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -107,13 +108,14 @@ export default function HomePage() {
           aria-hidden
           className="pointer-events-none absolute -right-40 -top-40 size-[560px] rounded-full bg-accent/15 blur-3xl"
         />
-        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:py-28">
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-28 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-start lg:gap-12">
+          <div className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-white/70">
             <span className="size-1.5 rounded-full bg-accent" />
             Agence d&apos;intermédiation automobile · Metz
           </p>
 
-          <h1 className="mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
+          <h1 className="mt-7 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-5xl xl:text-6xl">
             Vendez votre voiture au <span className="text-accent">meilleur prix</span>, sans en gérer une seule étape.
           </h1>
 
@@ -136,14 +138,25 @@ export default function HomePage() {
             >
               Demander une reprise
             </Link>
+            {/* Sur téléphone et tablette, le bloc de rendez-vous est plus bas dans la page : ce bouton y mène. */}
+            <a
+              href="#rdv"
+              className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white lg:hidden"
+            >
+              Prendre RDV à l&apos;agence
+            </a>
           </div>
 
           <p className="mt-5 text-sm text-white/50">
             Réponse sous 24h ouvrées · Sans engagement · Ou appelez-nous au{' '}
-            <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="text-white underline underline-offset-4">
+            <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="whitespace-nowrap text-white underline underline-offset-4">
               {SITE.phoneDisplay}
             </a>
           </p>
+          </div>
+
+          {/* Test : prise de rendez-vous d'estimation, reliée à l'agenda de l'agence. */}
+          <RdvBooking />
         </div>
 
         <div className="relative border-t border-white/10">
